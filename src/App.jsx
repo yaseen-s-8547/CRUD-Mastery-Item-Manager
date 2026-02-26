@@ -11,13 +11,13 @@ function App() {
 
 
   useEffect(() => {
-    axios.get("http://localhost:5001/items")
+    axios.get("https://item-manager-backend-1.onrender.com/items")
       .then((response) => {
         setItem(response.data)
       })
   }, [])
   const handleSave = () => {
-    axios.put(`http://localhost:5001/items/${editingId}`, { name: editingText })
+    axios.put(`https://item-manager-backend-1.onrender.com/items/${editingId}`, { name: editingText })
       .then((response) => {
         setItem(item.map((i) => i.id === editingId ? response.data : i))
         setEditingId(null)
@@ -55,7 +55,7 @@ function App() {
             <input className="form-control border-danger" placeholder=" ➕ add something" value={newName} onChange={(e) => setNewName(e.target.value)} />
             <button className="btn btn-danger" onClick={
               () => {
-                axios.post("http://localhost:5001/items", { name: newName })
+                axios.post("https://item-manager-backend-1.onrender.com/items", { name: newName })
                   .then((response) => {
                     setItem([...item, response.data])
                   })
@@ -96,7 +96,7 @@ function App() {
                             <h5>{sItem.name}</h5>
                             <div className="ms-auto d-flex gap-2">
                               <button  className="btn btn-danger"  onClick={() => {
-                              axios.delete(`http://localhost:5001/items/${sItem.id}`)
+                              axios.delete(`https://item-manager-backend-1.onrender.com/items/${sItem.id}`)
                                 .then(() => {
                                   setItem(item.filter((i) => i.id !== sItem.id))
                                 })
