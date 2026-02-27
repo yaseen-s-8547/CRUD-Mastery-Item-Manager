@@ -43,7 +43,7 @@ function App() {
         <div className="row">
           <div className="col-3"></div>
           <div className="col-6 d-flex">
-            <input className="form-control " value={search} onChange={(e) => { setSearch(e.target.value) }} placeholder=" 🔎search something" />
+            {item.length > 0 && (<input className="form-control " value={search} onChange={(e) => { setSearch(e.target.value) }} placeholder=" 🔎search something" />)}
           </div>
           <div className="col-3"></div>
         </div>
@@ -79,12 +79,12 @@ function App() {
                   {editingId === sItem.id ?
                     (
                       <>
-                     <li className="list-group-item rounded-3 border-info">
-                        <div className="d-flex">
-                         <input className="form control rounded"value={editingText} onChange={(e) => { setEditingText(e.target.value) }} />
-                        <button className="btn btn-danger" onClick={handleSave}>save</button>
-                       </div>
-                     </li>
+                        <li className="list-group-item rounded-3 border-info">
+                          <div className="d-flex">
+                            <input className="form control rounded" value={editingText} onChange={(e) => { setEditingText(e.target.value) }} />
+                            <button className="btn btn-danger" onClick={handleSave}>save</button>
+                          </div>
+                        </li>
 
                       </>
                     )
@@ -95,14 +95,14 @@ function App() {
                           <div className="d-flex  align-items-center">
                             <h5>{sItem.name}</h5>
                             <div className="ms-auto d-flex gap-2">
-                              <button  className="btn btn-danger"  onClick={() => {
-                              axios.delete(`https://item-manager-backend-1.onrender.com/items/${sItem.id}`)
-                                .then(() => {
-                                  setItem(item.filter((i) => i.id !== sItem.id))
-                                })
-                            }}>Delete
-                            </button>
-                            <button className="btn btn-danger"   onClick={() => { setEditingId(sItem.id), setEditingText(sItem.name) }}>Edit</button>
+                              <button className="btn btn-danger" onClick={() => {
+                                axios.delete(`https://item-manager-backend-1.onrender.com/items/${sItem.id}`)
+                                  .then(() => {
+                                    setItem(item.filter((i) => i.id !== sItem.id))
+                                  })
+                              }}>Delete
+                              </button>
+                              <button className="btn btn-danger" onClick={() => { setEditingId(sItem.id), setEditingText(sItem.name) }}>Edit</button>
                             </div>
                           </div>
                         </li>
