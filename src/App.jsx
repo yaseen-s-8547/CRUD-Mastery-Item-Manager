@@ -19,7 +19,7 @@ function App() {
   const handleSave = () => {
     axios.put(`https://item-manager-backend-1.onrender.com/items/${editingId}`, { name: editingText })
       .then((response) => {
-        setItem(item.map((i) => i.id === editingId ? response.data : i))
+        setItem(item.map((i) => i._id === editingId ? response.data : i))
         setEditingId(null)
       })
   }
@@ -75,8 +75,8 @@ function App() {
             <ul className="list-group list-group-numbered">
 
               {filteredItem.map((sItem) => (
-                <div key={sItem.id}>
-                  {editingId === sItem.id ?
+                <div key={sItem._id}>
+                  {editingId === sItem._id ?
                     (
                       <>
                         <li className="list-group-item rounded-3 border-info">
@@ -96,13 +96,13 @@ function App() {
                             <h5>{sItem.name}</h5>
                             <div className="ms-auto d-flex gap-2">
                               <button className="btn btn-danger" onClick={() => {
-                                axios.delete(`https://item-manager-backend-1.onrender.com/items/${sItem.id}`)
+                                axios.delete(`https://item-manager-backend-1.onrender.com/items/${sItem._id}`)
                                   .then(() => {
-                                    setItem(item.filter((i) => i.id !== sItem.id))
+                                    setItem(item.filter((i) => i._id !== sItem._id))
                                   })
                               }}>Delete
                               </button>
-                              <button className="btn btn-danger" onClick={() => { setEditingId(sItem.id), setEditingText(sItem.name) }}>Edit</button>
+                              <button className="btn btn-danger" onClick={() => { setEditingId(sItem._id), setEditingText(sItem.name) }}>Edit</button>
                             </div>
                           </div>
                         </li>
